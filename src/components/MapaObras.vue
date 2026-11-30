@@ -166,7 +166,6 @@ function cambiarCapa(cual) {
 
       <div class="mapa">
         <div ref="contenedor" class="mapa__gl" role="region" aria-label="Mapa de obras de Tocal en Chile, con el norte a la izquierda"></div>
-        <div ref="escala" class="escala" aria-hidden="true"></div>
         <img
           v-if="fase === 'sin-webgl'" class="mapa__poster" :src="conBase('/mapa/chile-poster.webp')"
           alt="Maqueta en relieve de la zona centro-sur de Chile, de Coquimbo a La Araucanía"
@@ -183,24 +182,21 @@ function cambiarCapa(cual) {
             <button type="button" :aria-pressed="capa === 'satelite'" @click="cambiarCapa('satelite')">Satélite</button>
           </div>
         </div>
-        <p v-if="fase === 'listo'" class="mapa__ayuda">
-          Norte a la izquierda. Arrastre para mover, Ctrl + rueda para acercar, clic derecho y arrastre para girar o inclinar.
-        </p>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.obras { background: var(--blanco); border-bottom: 1px solid var(--tinta); }
+.obras { background: var(--fondo); }
 .obras__marco {
   display: grid; grid-template-columns: minmax(360px, 420px) 1fr;
   height: clamp(640px, calc(100svh - var(--header)), 960px);
 }
 
 /* ── panel ── */
-.panel { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--tinta); }
-.panel__cabeza { padding: var(--e6) var(--e5) var(--e4); border-bottom: 1px solid var(--tinta); }
+.panel { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--linea); }
+.panel__cabeza { padding: var(--e6) var(--e5) var(--e4); border-bottom: 1px solid var(--linea); }
 .panel__cabeza > p { margin-top: var(--e2); color: var(--gris); font-size: var(--t-dato); }
 .panel__buscar {
   width: 100%; min-height: 42px; margin-top: var(--e4); padding: 0 var(--e3); border: 1px solid var(--linea-fuerte);
@@ -208,14 +204,15 @@ function cambiarCapa(cual) {
 }
 .panel__buscar:focus { outline: 2px solid var(--naranja); outline-offset: -1px; }
 .filtros { display: flex; flex-wrap: wrap; margin-top: var(--e3); border-top: 1px solid var(--linea); border-left: 1px solid var(--linea); }
+.filtro:focus-visible { outline: 2px solid var(--naranja-osc); outline-offset: -2px; }
 .filtro {
   flex: 1 1 auto; min-height: 32px; padding: 0 var(--e2); border: 0; border-right: 1px solid var(--linea);
   border-bottom: 1px solid var(--linea); background: var(--blanco); font-size: var(--t-chico); color: var(--gris); text-align: left;
 }
 .filtro span { margin-left: 2px; color: var(--gris); }
 .filtro:hover { color: var(--tinta); background: var(--papel); }
-.filtro[aria-pressed='true'] { background: var(--tinta); color: #fff; }
-.filtro[aria-pressed='true'] span { color: rgba(255, 255, 255, .7); }
+.filtro[aria-pressed='true'] { background: var(--naranja-suave); color: var(--naranja-osc); font-weight: 500; }
+.filtro[aria-pressed='true'] span { color: var(--naranja-osc); }
 
 .panel__lista { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; position: relative; }
 .panel__vacio { padding: var(--e5); color: var(--gris); }
@@ -247,27 +244,12 @@ function cambiarCapa(cual) {
 .mapa__gl { position: absolute; inset: 0; }
 .mapa__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mapa__estado { position: absolute; inset: auto 0 50%; text-align: center; color: var(--gris); }
-.mapa__barra { position: absolute; left: 12px; top: 30px; display: flex; flex-wrap: wrap; gap: var(--e2); }
-.segmentos { display: flex; background: var(--blanco); border: 1px solid var(--tinta); border-radius: var(--radio); }
+.mapa__barra { position: absolute; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: var(--e2); }
+.segmentos { display: flex; padding: 2px; background: rgba(255, 255, 255, .92); border-radius: var(--radio); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
 .segmentos button {
   min-height: 32px; padding: 0 var(--e3); border: 0; background: none; font-size: var(--t-chico); font-weight: 500; color: var(--gris);
 }
-.segmentos button + button { border-left: 1px solid var(--tinta); }
-.segmentos button[aria-pressed='true'] { background: var(--tinta); color: #fff; }
-.mapa__ayuda {
-  position: absolute; left: 12px; top: 72px; max-width: calc(100% - 80px); padding: 2px 8px;
-  background: rgba(255, 255, 255, .9); font-size: .75rem; color: var(--gris);
-}
-
-/* escala de latitud: marcas sobre el borde superior del mapa */
-.escala { position: absolute; inset: 0 0 auto; height: 22px; pointer-events: none; background: rgba(255, 255, 255, .88); border-bottom: 1px solid var(--linea-fuerte); }
-.escala :deep(.escala__marca) { position: absolute; bottom: 0; width: 1px; height: 5px; background: var(--gris-medio); }
-.escala :deep(.escala__marca--cinco) {
-  height: 22px; background: var(--tinta); font-size: 11px; line-height: 21px; color: var(--tinta); white-space: nowrap;
-  padding-left: 5px; width: auto; background: linear-gradient(var(--tinta), var(--tinta)) left / 1px 100% no-repeat;
-  font-variant-numeric: tabular-nums;
-}
-
+.segmentos button[aria-pressed='true'] { background: var(--claro); color: var(--tinta); }
 /* fichas emergentes del mapa (las crea MapLibre fuera del ámbito del componente) */
 :global(.pop-etiqueta .maplibregl-popup-content) {
   padding: 3px 8px; border-radius: var(--radio); background: var(--tinta); color: #fff; font: 500 var(--t-chico)/1.3 var(--f); box-shadow: none;
@@ -275,7 +257,7 @@ function cambiarCapa(cual) {
 :global(.pop-etiqueta.maplibregl-popup-anchor-bottom .maplibregl-popup-tip) { border-top-color: var(--tinta); }
 :global(.pop-etiqueta.maplibregl-popup-anchor-top .maplibregl-popup-tip) { border-bottom-color: var(--tinta); }
 :global(.pop-ficha .maplibregl-popup-content) {
-  padding: 0; border-radius: var(--radio); font-family: var(--f); border: 1px solid var(--tinta); box-shadow: 0 6px 20px rgba(0, 0, 0, .16);
+  padding: 0; border-radius: var(--radio); font-family: var(--f); border: 0; box-shadow: 0 6px 20px rgba(0, 0, 0, .14);
   overflow: hidden;
 }
 :global(.pop-ficha .maplibregl-popup-close-button) {
@@ -291,20 +273,19 @@ function cambiarCapa(cual) {
 }
 :global(.ficha-obra__boton:hover) { background: var(--naranja-osc); }
 :global(.maplibregl-cooperative-gesture-screen) { font-family: var(--f); }
-:global(.maplibregl-ctrl-top-right) { top: 22px; }
+:global(.maplibregl-ctrl-top-right) { top: 0; }
 
 @media (max-width: 900px) {
   /* en celular: título y buscador, luego el mapa, luego la lista */
   .obras__marco { grid-template-columns: 1fr; height: auto; }
   .panel { display: contents; }
   .panel__cabeza { order: 1; }
-  .mapa { order: 2; height: 62svh; min-height: 360px; scroll-margin-top: var(--header); border-bottom: 1px solid var(--tinta); }
+  .mapa { order: 2; height: 62svh; min-height: 360px; scroll-margin-top: var(--header); border-bottom: 1px solid var(--linea); }
   .panel__lista { order: 3; overflow: visible; }
   .panel__cabeza { padding-inline: var(--gutter); }
   .region__nombre, .item__principal { padding-inline: var(--gutter); }
   .item__fotos { margin-right: var(--gutter); }
   .region__nombre { top: var(--header); }
   .mapa__barra { right: 52px; }
-  .mapa__ayuda { display: none; }
 }
 </style>

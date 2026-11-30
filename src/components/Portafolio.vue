@@ -113,7 +113,7 @@ watch(indice, (i) => {
 </template>
 
 <style scoped>
-.fichas { background: var(--blanco); padding-bottom: var(--e8); border-bottom: 1px solid var(--tinta); }
+.fichas { background: var(--fondo); padding-bottom: var(--e8); }
 .ficha-obra-grande { padding-top: var(--e6); row-gap: var(--e5); }
 .fg__media { grid-column: 1 / span 8; min-width: 0; }
 .fg__texto { grid-column: 9 / span 4; display: flex; flex-direction: column; }
@@ -141,7 +141,7 @@ watch(indice, (i) => {
   content: ''; display: inline-block; margin-right: 8px; border-left: 7px solid var(--naranja); border-block: 4.5px solid transparent;
 }
 
-.fg__numero { font-size: var(--t-dato); color: var(--gris); padding-bottom: var(--e3); border-bottom: 1px solid var(--tinta); }
+.fg__numero { font-size: var(--t-dato); color: var(--gris); padding-bottom: var(--e3); border-bottom: 1px solid var(--linea-fuerte); }
 .fg__texto h3 { margin-top: var(--e4); font-size: clamp(1.375rem, 1.1rem + .8vw, 1.75rem); line-height: 1.2; letter-spacing: -0.02em; }
 .fg__resumen { margin-top: var(--e3); color: var(--gris); font-size: var(--t-dato); line-height: 1.55; }
 .fg__texto .ficha { margin-top: var(--e5); border-top: 1px solid var(--linea); }

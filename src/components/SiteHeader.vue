@@ -44,7 +44,7 @@ onBeforeUnmount(() => { window.removeEventListener('scroll', alDesplazar); io?.d
         <a
           href="#contacto" class="boton nav__cta" :class="solida || abierto ? 'boton--naranja' : 'boton--contorno'"
           @click="abierto = false"
-        >Cotizar una obra</a>
+        >Contáctanos</a>
       </nav>
       <button class="menu" type="button" :aria-expanded="abierto" aria-controls="menu-movil" @click="abierto = !abierto">
         {{ abierto ? 'Cerrar' : 'Menú' }}
@@ -59,7 +59,7 @@ onBeforeUnmount(() => { window.removeEventListener('scroll', alDesplazar); io?.d
   border-bottom: 1px solid rgba(255, 255, 255, .22);
   transition: background-color .2s, color .2s, border-color .2s;
 }
-.cab--solida { background: var(--blanco); color: var(--tinta); border-bottom-color: var(--linea); }
+.cab--solida { background: var(--fondo); color: var(--tinta); border-bottom-color: var(--linea); }
 .cab__fila { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--e5); }
 .logo { display: block; height: 56px; position: relative; aspect-ratio: 130 / 197; }
 .logo img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .2s; }
@@ -75,9 +75,12 @@ onBeforeUnmount(() => { window.removeEventListener('scroll', alDesplazar); io?.d
 .nav__cta { align-self: center; min-height: 40px; padding: 0 16px; font-size: var(--t-dato); }
 .cab:not(.cab--solida) .nav__cta.boton--contorno:hover { background: #fff; border-color: #fff; color: var(--tinta); }
 .menu {
-  display: none; min-height: 38px; padding: 0 14px; background: none; border: 1px solid currentColor;
+  display: none; min-height: 44px; padding: 0 14px; background: none; border: 1px solid currentColor;
   border-radius: var(--radio); font-weight: 600; font-size: var(--t-dato);
 }
+
+/* sobre el video el botón lleva fondo propio para leerse en cualquier toma */
+.cab:not(.cab--solida) .menu { background: rgba(20, 21, 23, .45); }
 
 @media (max-width: 900px) {
   .logo { height: 46px; }

@@ -2,8 +2,8 @@
  * Mapa de obras sobre MapLibre GL: relieve 3D real, Chile horizontal (norte a la izquierda), obras agrupadas
  * que se separan al acercarse, vuelo a cada obra y modo satélite.
  *
- * Estilo "ficha técnica": el mapa base se aclara y simplifica al cargar, las obras son hitos de topografía
- * (rombo naranjo), los grupos un cuadrado grafito con el número, y la ficha emergente es una tabla.
+ * Estilo sobrio: el mapa base se aclara y simplifica al cargar, las obras son rombos naranjos pequeños, los grupos
+ * un círculo blanco con borde naranjo y el número, y la ficha emergente es una tabla.
  *
  * Fuentes (sin claves de API):
  * - Mapa base: OpenFreeMap "positron" (© OpenMapTiles © colaboradores de OpenStreetMap)
@@ -61,17 +61,17 @@ function iconos(mapa) {
     g.moveTo(l / 2, l / 2 - r); g.lineTo(l / 2 + r, l / 2); g.lineTo(l / 2, l / 2 + r); g.lineTo(l / 2 - r, l / 2)
     g.closePath()
   }
-  dibujar('hito', 20, (g, l) => {
-    rombo(g, l, 8); g.fillStyle = '#fff'; g.fill()
-    rombo(g, l, 5.8); g.fillStyle = NARANJA; g.fill()
+  dibujar('hito', 16, (g, l) => {
+    rombo(g, l, 6.5); g.fillStyle = '#fff'; g.fill()
+    rombo(g, l, 4.6); g.fillStyle = NARANJA; g.fill()
   })
   dibujar('hito-activo', 34, (g, l) => {
     rombo(g, l, 14); g.lineWidth = 2.5; g.strokeStyle = TINTA; g.stroke()
   })
-  dibujar('grupo', 28, (g, l) => {
-    g.fillStyle = '#fff'; g.fillRect(0, 0, l, l)
-    g.fillStyle = TINTA; g.fillRect(2, 2, l - 4, l - 4)
-    g.fillStyle = NARANJA; g.fillRect(2, l - 5, l - 4, 3)
+  dibujar('grupo', 26, (g, l) => {
+    g.beginPath(); g.arc(l / 2, l / 2, l / 2 - 1.5, 0, Math.PI * 2)
+    g.fillStyle = 'rgba(255, 255, 255, .95)'; g.fill()
+    g.lineWidth = 1.5; g.strokeStyle = NARANJA; g.stroke()
   })
   dibujar('oficina', 14, (g, l) => {
     g.fillStyle = '#fff'; g.fillRect(0, 0, l, l)
@@ -203,10 +203,10 @@ export async function crearMapa({ contenedor, escala, obras, oficinas, base = '/
     id: 'grupos', type: 'symbol', source: 'obras', filter: ['has', 'point_count'],
     layout: {
       'icon-image': 'grupo', 'icon-allow-overlap': true, 'text-allow-overlap': true,
-      'icon-size': ['step', ['get', 'point_count'], 0.86, 4, 1, 7, 1.18],
-      'text-field': ['get', 'point_count'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-offset': [0, -0.1],
+      'icon-size': ['step', ['get', 'point_count'], 0.9, 4, 1, 7, 1.12],
+      'text-field': ['get', 'point_count'], 'text-font': ['Noto Sans Regular'], 'text-size': 11,
     },
-    paint: { 'text-color': '#fff' },
+    paint: { 'text-color': TINTA },
   })
   mapa.addLayer({
     id: 'obras', type: 'symbol', source: 'obras', filter: ['!', ['has', 'point_count']],

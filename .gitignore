@@ -4,3 +4,7 @@ tools/mapa-chile/build
 .DS_Store
 
 tools/video/build
+
+# auditorías locales de tasteskill y ajustes de Claude Code
+.taste-skill
+.claude/settings.local.json

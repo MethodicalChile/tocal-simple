@@ -1,7 +1,7 @@
 # Constructora Tocal — sitio web (propuesta QA)
 
 Sitio corporativo de una página en Vue 3 + Vite, con un mapa 3D de Chile en horizontal que ubica las
-obras de Tocal y se sincroniza con el listado de obras. Tipografía como en la propuesta 2: Manrope e Inter.
+obras de Tocal y se sincroniza con el listado de obras. Tipografía Red Hat Display (títulos, peso 400) y Red Hat Text.
 
 ```bash
 npm install
@@ -17,12 +17,18 @@ el formulario abre el correo con la solicitud escrita) y `VITE_SUPABASE_MEDIA_UR
 
 El sitio usa el lenguaje de los planos y letreros de obra, para no parecer una plantilla:
 
-- La grilla se ve: reglas de 1 px separan secciones y datos. Bordes de 0 a 2 px, sin sombras ni degradados decorativos.
+- Suelo de piedra (`#eeeeeb`) y superficie `#e1e1dd` en La empresa (paleta steel-orange de tasteskill). Las secciones se separan por suelo y aire, no con reglas; reglas de 1 px solo dentro de listas. Bordes de 0 a 2 px, sin sombras.
 - Los datos van en fichas (etiqueta y valor) con cifras tabulares, no en tarjetas.
-- El naranja del logo (`#e96a1e`) marca obras y líneas. Botones y texto usan sus versiones oscuras (`#c4531a`,
+- El naranja del logo (`#e96a1e`) marca obras y líneas. Botones y texto usan sus versiones oscuras (`#c2501b`,
   `#a8461a`) para cumplir contraste AA.
-- Movimiento solo en dos lugares: el montaje del hero y los vuelos del mapa.
+- Movimiento solo en dos lugares: el montaje del hero y los vuelos del mapa. Bajo el hero no hay barra: abajo a la izquierda va el nombre de la obra en pantalla (enlace a su ficha) y a la derecha el botón de pausa.
 - Textos con datos concretos: sin guiones largos, sin triadas, sin palabras vacías.
+
+Contacto: el sitio muestra solo el correo general y las direcciones, con la casa matriz de Linares siempre primero.
+Sin RUT, WhatsApp, teléfonos ni nombres de la gerencia. Hay un solo botón de contacto ("Contáctanos", en la barra).
+
+Rubros (`sectores` en `src/data/obras.js`, que también filtran el mapa): agroindustria, energía, comercial, industria y
+bodegaje, educacional e institucional, y urbanización.
 
 `node tools/revisar-texto.mjs` revisa `src/` contra esos patrones y termina en 1 si encuentra alguno.
 

@@ -22,7 +22,7 @@ const logo = (m) => conBase(`/images/mandantes/${m.logo.replace('.png', '-n.png'
 </template>
 
 <style scoped>
-.mand { background: var(--blanco); border-bottom: 1px solid var(--linea); }
+.mand { background: var(--fondo); }
 .mand__ventana { overflow: hidden; border-bottom: 1px solid var(--linea); }
 .mand__cinta { display: flex; width: max-content; animation: avanzar 70s linear infinite; }
 .mand__ventana:hover .mand__cinta { animation-play-state: paused; }

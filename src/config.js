@@ -37,20 +37,14 @@ export function foto(ruta) {
 export const empresa = {
   nombre: 'Constructora Tocal',
   razonSocial: 'Constructora Tocal Ltda.',
-  rut: '76.022.955-5',
   fundacion: 2008,
   superficie: '125.000 m²',
   correo: (env.VITE_CONTACT_EMAIL || 'constructora@tocal.cl').trim(),
-  whatsapp: (env.VITE_WHATSAPP_NUMBER || '56963269747').replace(/\D/g, ''),
-  whatsappVisible: '+56 9 6326 9747',
   formularioEndpoint: (env.VITE_CONTACT_ENDPOINT || '').trim(),
+  // Linares va siempre primero: es la casa matriz
   oficinas: [
-    { ciudad: 'Santiago', direccion: 'Av. Del Parque 4680-A, of. 206, Huechuraba', telefono: '+56 2 2247 4085', tel: '+56222474085' },
-    { ciudad: 'Linares', direccion: 'Fundo La Granja, lote 10, oficina B, Linares', telefono: '+56 73 222 0473', tel: '+56732220473' },
-  ],
-  gerencia: [
-    { nombre: 'Julio Robert M.', cargo: 'Gerente general', telefono: '+56 9 8259 4112', tel: '+56982594112', correo: 'jrobert@tocal.cl' },
-    { nombre: 'Mario Poblete A.', cargo: 'Gerente de operaciones', telefono: '+56 9 7959 4798', tel: '+56979594798', correo: 'mpoblete@tocal.cl' },
+    { ciudad: 'Linares', titulo: 'Casa matriz', direccion: 'Fundo La Granja, lote 10, oficina B, Linares' },
+    { ciudad: 'Santiago', titulo: 'Oficina Santiago', direccion: 'Av. Del Parque 4680-A, of. 206, Huechuraba' },
   ],
   // logos: SVG de Wikimedia Commons (Copec, Bosch Rexroth, Unimarc) y recortes de la lámina de clientes de Tocal,
   // normalizados por tools/fotos/logos.py (se usa la versión <logo>-n.png)
@@ -71,38 +65,43 @@ export const empresa = {
   ],
 }
 
-// cada especialidad cuenta sus obras reales con `incluye` (ver Especialidades.vue) y filtra el mapa por `sector`
+// especialidades: cada una es un rubro del mapa (`sector` en data/obras.js); cuenta sus obras y filtra el mapa
 export const especialidades = [
   {
-    id: 'plantas',
-    sector: 'industria',
-    titulo: 'Plantas de proceso y packing',
-    texto: 'Procesadoras de alimentos, liofilizado, recepción de granos y packing frutícola: fundaciones de equipos, naves de proceso, frigoríficos y patios. Casi siempre con la planta del mandante operando al lado.',
-    incluye: (o) => o.sector === 'industria' && !/bodeg/i.test(o.nombre),
-    imagen: '/images/services/industrial-plants.webp',
+    sector: 'agroindustria',
+    titulo: 'Agroindustria',
+    texto: 'Packing frutícola, plantas de proceso, liofilizado, frigoríficos y recepción de granos, casi siempre con la planta del mandante operando al lado.',
+    imagen: '/images/projects/packing-ranco-cherries-rancagua/cover.webp',
   },
   {
-    id: 'bodegas',
-    sector: 'industria',
-    titulo: 'Bodegas y centros logísticos',
-    texto: 'Galpones de acopio a granel y centros de bodegaje de grandes luces, con radieres para grúa horquilla y patios de maniobra para camiones.',
-    incluye: (o) => /bodeg/i.test(o.nombre),
-    imagen: '/images/projects/bodega-megarent-linares/cover.webp',
-  },
-  {
-    id: 'estaciones',
     sector: 'energia',
-    titulo: 'Estaciones de servicio',
-    texto: 'Estaciones urbanas y ruteras para Copec, Shell y Aramco: marquesina, islas, tienda, autolavado y explanadas de pavimento rígido, con los estándares de seguridad de cada distribuidora.',
-    incluye: (o) => o.sector === 'energia' && /estaci/i.test(o.nombre),
+    titulo: 'Energía',
+    texto: 'Estaciones de servicio urbanas y ruteras para Copec, Shell y Aramco, y obras civiles de plantas solares.',
     imagen: '/images/projects/copec-chillan/cover.webp',
   },
   {
-    id: 'comercio',
     sector: 'comercial',
-    titulo: 'Comercio, colegios e instituciones',
-    texto: 'Strip centers, supermercados, pabellones escolares con salas acústicas y obras de alta seguridad como la bóveda de billetes de la Casa de Moneda.',
-    incluye: (o) => ['comercial', 'institucional'].includes(o.sector),
+    titulo: 'Comercial',
+    texto: 'Strip centers, supermercados y centros comerciales.',
     imagen: '/images/projects/strip-center-puerto-tepual-talca/cover.webp',
+  },
+  {
+    sector: 'industria',
+    titulo: 'Industria y bodegaje',
+    texto: 'Naves industriales y centros de bodegaje de grandes luces, con radieres para grúa horquilla y patios de maniobra.',
+    imagen: '/images/projects/bodega-condores-cabrero/cover.webp',
+  },
+  {
+    sector: 'institucional',
+    titulo: 'Educacional e institucional',
+    texto: 'Pabellones escolares con salas acústicas y obras de alta seguridad, como la bóveda de billetes de la Casa de Moneda.',
+    imagen: '/images/projects/colegio-ingles-talca/cover.webp',
+    recortarPie: true, // la foto trae el nombre de la obra escrito abajo: se recorta con un leve acercamiento
+  },
+  {
+    sector: 'urbanizacion',
+    titulo: 'Urbanización',
+    texto: 'Movimiento de tierras para condominios y obras urbanas.',
+    imagen: null,
   },
 ]

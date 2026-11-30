@@ -15,9 +15,10 @@
 import { videoUrl } from '../config.js'
 
 export const sectores = [
-  { id: 'industria', nombre: 'Industria y bodegaje' },
-  { id: 'energia', nombre: 'Estaciones de servicio y energía' },
+  { id: 'agroindustria', nombre: 'Agroindustria' },
+  { id: 'energia', nombre: 'Energía' },
   { id: 'comercial', nombre: 'Comercial' },
+  { id: 'industria', nombre: 'Industria y bodegaje' },
   { id: 'institucional', nombre: 'Educacional e institucional' },
   { id: 'urbanizacion', nombre: 'Urbanización' },
 ]
@@ -53,7 +54,7 @@ export const obras = [
 
   // ── Valparaíso ─────────────────────────────────────────────────────────────────────────────
   {
-    id: 'planta-avomex-quillota', sector: 'industria', nombre: 'Planta procesadora de paltas Avomex',
+    id: 'planta-avomex-quillota', sector: 'agroindustria', nombre: 'Planta procesadora de paltas Avomex',
     mandante: 'Avomex S.A.', comuna: 'Quillota', region: 'Valparaíso', lat: -32.88, lon: -71.25, destacada: true,
     construida: '7.800 m²', exterior: '10.000 m²',
     resumen: 'Planta agroindustrial de 7.800 m² con líneas de proceso, frigoríficos y servicios, más 10.000 m² de pavimentos exteriores y andenes de carga.',
@@ -65,14 +66,14 @@ export const obras = [
     anios: '2016–2017', validar: true,
   },
   {
-    id: 'planta-sopraval-la-calera', sector: 'industria', nombre: 'Planta de procesamiento Sopraval',
+    id: 'planta-sopraval-la-calera', sector: 'agroindustria', nombre: 'Planta de procesamiento Sopraval',
     mandante: 'Sopraval S.A.', comuna: 'La Calera', region: 'Valparaíso', lat: -32.79, lon: -71.20,
     construida: '1.600 m²', exterior: '2.000 m²',
     resumen: 'Obras civiles y edificación industrial para planta de procesamiento, con estándares sanitarios y la operación funcionando.',
     ...fotos('planta-sopraval-la-calera', 3),
   },
   {
-    id: 'packing-montolin-llay-llay', sector: 'industria', nombre: 'Ampliación planta de packing Montolin',
+    id: 'packing-montolin-llay-llay', sector: 'agroindustria', nombre: 'Ampliación planta de packing Montolin',
     mandante: 'Agrícola Montolin S.A.', comuna: 'Llay-Llay', region: 'Valparaíso', lat: -32.84, lon: -70.96,
     anios: '2018–2019', construida: '4.200 m²',
     resumen: 'Ampliación de 4.200 m² de naves de proceso y radieres de alta resistencia para packing agroindustrial.',
@@ -110,7 +111,7 @@ export const obras = [
     anios: '2015–2016', validar: true,
   },
   {
-    id: 'planta-southam-freeze-dry-buin', sector: 'industria', nombre: 'Planta de liofilizados Southam Freeze-Dry',
+    id: 'planta-southam-freeze-dry-buin', sector: 'agroindustria', nombre: 'Planta de liofilizados Southam Freeze-Dry',
     mandante: 'Southam Freeze-Dry', comuna: 'Buin', region: 'Metropolitana', lat: -33.73, lon: -70.74,
     construida: '3.700 m²',
     resumen: 'Planta de 3.700 m² para liofilización de alimentos: fundaciones técnicas, estructura metálica y envolvente térmica.',
@@ -124,14 +125,14 @@ export const obras = [
 
   // ── O'Higgins ──────────────────────────────────────────────────────────────────────────────
   {
-    id: 'packing-ranco-cherries-rancagua', sector: 'industria', nombre: 'Ampliación planta de packing Ranco Cherries',
+    id: 'packing-ranco-cherries-rancagua', sector: 'agroindustria', nombre: 'Ampliación planta de packing Ranco Cherries',
     mandante: 'Exportadora Rancagua S.A.', comuna: 'Rancagua', region: "O'Higgins", lat: -34.17, lon: -70.74,
     destacada: true, anios: '2018–2020', construida: '7.540 m²', exterior: '13.500 m²',
     resumen: 'Naves de proceso y embalaje de 7.540 m² y 13.500 m² de patios logísticos con pavimentos para tránsito pesado.',
     ...fotos('packing-ranco-cherries-rancagua', 3),
   },
   {
-    id: 'planta-rancagua-2025', sector: 'industria', nombre: 'Ampliación planta Rancagua 2025',
+    id: 'planta-rancagua-2025', sector: 'agroindustria', nombre: 'Ampliación planta Rancagua 2025',
     mandante: 'Exportadora Rancagua S.A.', comuna: 'Rancagua', region: "O'Higgins", lat: -34.19, lon: -70.70,
     anios: '2025–2026', enCurso: true, validar: true,
   },
@@ -148,7 +149,7 @@ export const obras = [
     ...fotos('copec-sagrada-familia', 3), videos: [{ titulo: 'Vuelo en dron', src: videoUrl('copec-sagrada-familia.mp4') }],
   },
   {
-    id: 'copefrut-curico', sector: 'industria', nombre: 'Ampliación planta Copefrut Curicó', mandante: 'Copefrut S.A.',
+    id: 'copefrut-curico', sector: 'agroindustria', nombre: 'Ampliación planta Copefrut Curicó', mandante: 'Copefrut S.A.',
     comuna: 'Curicó', region: 'Maule', lat: -34.98, lon: -71.24, anios: '2023', validar: true,
   },
   {
@@ -203,7 +204,7 @@ export const obras = [
     ...fotos('bodega-bodegaas-linares', 3), videos: [{ titulo: 'Vuelo en dron', src: videoUrl('bodega-bodegaas.mp4') }],
   },
   {
-    id: 'copefrut-linares', sector: 'industria', nombre: 'Ampliaciones planta Copefrut Linares', mandante: 'Copefrut S.A.',
+    id: 'copefrut-linares', sector: 'agroindustria', nombre: 'Ampliaciones planta Copefrut Linares', mandante: 'Copefrut S.A.',
     comuna: 'Linares', region: 'Maule', lat: -35.83, lon: -71.62, anios: '2023–2025', validar: true,
   },
   {
@@ -212,7 +213,7 @@ export const obras = [
     validar: true,
   },
   {
-    id: 'planta-tucapel-retiro', sector: 'industria', nombre: 'Planta de recepción de arroz Tucapel',
+    id: 'planta-tucapel-retiro', sector: 'agroindustria', nombre: 'Planta de recepción de arroz Tucapel',
     mandante: 'Empresas Tucapel S.A.', comuna: 'Retiro', region: 'Maule', lat: -36.05, lon: -71.76, destacada: true,
     anios: '2016–2019', construida: '7.190 m²', exterior: '3.500 m²',
     resumen: 'Planta de recepción de arroz en tres etapas, nave de acopio a granel, fundaciones industriales y 3.500 m² de obras exteriores.',
@@ -284,8 +285,8 @@ export const obras = [
 
 /** Oficinas: se dibujan en el mapa con otro símbolo. */
 export const oficinas = [
+  { id: 'of-linares', nombre: 'Casa matriz Linares', comuna: 'Linares', lat: -35.84, lon: -71.61 },
   { id: 'of-santiago', nombre: 'Oficina Santiago', comuna: 'Huechuraba', lat: -33.37, lon: -70.63 },
-  { id: 'of-linares', nombre: 'Oficina Linares', comuna: 'Linares', lat: -35.84, lon: -71.61 },
 ]
 
 export const regionesConObras = [...new Set(obras.map((o) => o.region))]

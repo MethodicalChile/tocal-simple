@@ -41,20 +41,19 @@ async function enviar() {
     }
     return
   }
-  const asunto = `Solicitud de cotización${f.empresa ? ': ' + f.empresa : ''}`
+  const asunto = `Contacto desde tocal.cl${f.empresa ? ': ' + f.empresa : ''}`
   window.location.href = `mailto:${empresa.correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo())}`
   estado.value = 'correo'
 }
 
-const whatsapp = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent('Hola, quisiera cotizar una obra con Constructora Tocal.')}`
 </script>
 
 <template>
   <section id="contacto" class="con">
     <div class="contenedor">
       <div class="cabeza cabeza--oscura">
-        <h2>Solicitud de cotización</h2>
-        <p>Indique qué necesita construir, en qué comuna y para cuándo. Respondemos con una propuesta técnica y económica.</p>
+        <h2>Contáctanos</h2>
+        <p>Cuéntenos qué necesita construir, en qué comuna y para cuándo. Le respondemos por correo.</p>
       </div>
 
       <div class="grilla con__cuerpo">
@@ -100,39 +99,25 @@ const whatsapp = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent('H
           </div>
           <div class="campo campo--12 form__pie">
             <button class="boton boton--naranja" type="submit" :disabled="estado === 'enviando'">
-              {{ estado === 'enviando' ? 'Enviando solicitud…' : 'Enviar solicitud' }}
+              {{ estado === 'enviando' ? 'Enviando mensaje…' : 'Enviar mensaje' }}
             </button>
             <p class="form__nota" role="status">
-              <template v-if="estado === 'enviado'">Solicitud enviada. Le responderemos a {{ f.correo }}.</template>
-              <template v-else-if="estado === 'correo'">Se abrió su programa de correo con la solicitud escrita; envíela desde ahí.</template>
-              <template v-else-if="estado === 'error'">La solicitud no se pudo enviar. Escríbanos directo a {{ empresa.correo }}.</template>
-              <template v-else-if="!empresa.formularioEndpoint">Al enviar se abrirá su programa de correo con la solicitud lista.</template>
+              <template v-if="estado === 'enviado'">Mensaje enviado. Le responderemos a {{ f.correo }}.</template>
+              <template v-else-if="estado === 'correo'">Se abrió su programa de correo con el mensaje escrito; envíelo desde ahí.</template>
+              <template v-else-if="estado === 'error'">El mensaje no se pudo enviar. Escríbanos directo a {{ empresa.correo }}.</template>
+              <template v-else-if="!empresa.formularioEndpoint">Al enviar se abrirá su programa de correo con el mensaje listo.</template>
             </p>
           </div>
         </form>
 
         <div class="con__directo">
-          <h3>Contacto directo</h3>
-          <table class="tabla-contacto">
-            <tbody>
-              <tr v-for="g in empresa.gerencia" :key="g.nombre">
-                <th scope="row">{{ g.nombre }}<span>{{ g.cargo }}</span></th>
-                <td><a :href="`tel:${g.tel}`" class="num">{{ g.telefono }}</a><a :href="`mailto:${g.correo}`">{{ g.correo }}</a></td>
-              </tr>
-              <tr v-for="o in empresa.oficinas" :key="o.ciudad">
-                <th scope="row">Oficina {{ o.ciudad }}<span>{{ o.direccion }}</span></th>
-                <td><a :href="`tel:${o.tel}`" class="num">{{ o.telefono }}</a></td>
-              </tr>
-              <tr>
-                <th scope="row">Correo general</th>
-                <td><a :href="`mailto:${empresa.correo}`">{{ empresa.correo }}</a></td>
-              </tr>
-              <tr>
-                <th scope="row">WhatsApp</th>
-                <td><a :href="whatsapp" target="_blank" rel="noopener" class="num">{{ empresa.whatsappVisible }}</a></td>
-              </tr>
-            </tbody>
-          </table>
+          <h3>Correo</h3>
+          <a class="con__correo" :href="`mailto:${empresa.correo}`">{{ empresa.correo }}</a>
+
+          <h3>Oficinas</h3>
+          <dl class="con__oficinas">
+            <template v-for="o in empresa.oficinas" :key="o.ciudad"><dt>{{ o.titulo }}</dt><dd>{{ o.direccion }}</dd></template>
+          </dl>
         </div>
       </div>
     </div>
@@ -141,7 +126,6 @@ const whatsapp = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent('H
 
 <style scoped>
 .con { background: var(--tinta); color: #fff; padding-bottom: var(--e8); }
-.cabeza--oscura { border-bottom-color: rgba(255, 255, 255, .6); }
 .cabeza--oscura p { color: rgba(255, 255, 255, .7); }
 .con__cuerpo { padding-top: var(--e6); row-gap: var(--e7); }
 
@@ -164,6 +148,7 @@ const whatsapp = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent('H
 }
 .campo textarea { resize: vertical; line-height: 1.5; padding-top: 4px; }
 .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; }
+.campo:focus-within { box-shadow: inset 0 0 0 2px var(--naranja-osc); }
 .campo:has([aria-invalid='true']) { background: #fdf1f0; }
 .campo__error { margin-top: 4px; font-size: var(--t-chico); color: #b3261e; }
 .form__pie { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--e3) var(--e5); padding-block: var(--e4); }
@@ -171,15 +156,19 @@ const whatsapp = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent('H
 .boton:disabled { opacity: .6; cursor: progress; }
 
 .con__directo { grid-column: 9 / span 4; }
-.con__directo h3 { font-size: var(--t-h3); padding-bottom: var(--e3); border-bottom: 1px solid rgba(255, 255, 255, .6); }
-.tabla-contacto { width: 100%; border-collapse: collapse; font-size: var(--t-dato); }
-.tabla-contacto th, .tabla-contacto td { text-align: left; vertical-align: top; padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, .18); }
-.tabla-contacto th { font-weight: 600; padding-right: var(--e4); }
-.tabla-contacto th span { display: block; font-weight: 400; color: rgba(255, 255, 255, .6); }
-.tabla-contacto td { text-align: right; }
-.tabla-contacto a { display: block; text-decoration: none; }
-.tabla-contacto a:hover { color: var(--naranja); }
-.tabla-contacto a + a { color: rgba(255, 255, 255, .65); }
+.con__directo h3 { font-size: var(--t-dato); font-family: var(--f); font-weight: 500; color: rgba(255, 255, 255, .6); letter-spacing: 0; }
+.con__directo h3 + * { margin-top: var(--e2); }
+.con__directo h3:not(:first-child) { margin-top: var(--e7); }
+.con__correo {
+  display: inline-flex; align-items: center; min-height: 44px; font-family: var(--f-titulo); font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  letter-spacing: -0.02em; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35);
+  text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-decoration-color .2s;
+}
+.con__correo:hover { text-decoration-color: var(--naranja); }
+.con__oficinas { font-size: var(--t-dato); line-height: 1.5; }
+.con__oficinas dt { margin-top: var(--e4); font-weight: 500; color: #fff; }
+.con__oficinas dt:first-child { margin-top: 0; }
+.con__oficinas dd { color: rgba(255, 255, 255, .7); }
 
 @media (max-width: 1000px) {
   .form, .con__directo { grid-column: 1 / -1; }

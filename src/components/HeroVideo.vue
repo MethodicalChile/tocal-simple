@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { conBase } from '../config.js'
 import { obras } from '../data/obras.js'
-import { duracion, tramos } from '../data/montaje.js'
+import { tramos } from '../data/montaje.js'
 
 const emit = defineEmits(['ver-obra'])
 
@@ -12,23 +12,13 @@ const pausado = ref(false)
 const tiempo = ref(0)
 
 const porId = Object.fromEntries(obras.map((o) => [o.id, o]))
-const tomas = tramos.map((t, i) => ({
-  ...t,
-  hasta: tramos[i + 1]?.desde ?? duracion,
-  datos: porId[t.obra],
-}))
+const tomas = tramos.map((t) => ({ ...t, datos: porId[t.obra] }))
 const actual = computed(() => {
   let i = 0
   for (let k = 0; k < tomas.length; k++) if (tiempo.value >= tomas[k].desde) i = k
   return i
 })
 const obra = computed(() => tomas[actual.value].datos)
-const avance = (i) => {
-  const t = tomas[i]
-  if (i < actual.value) return 1
-  if (i > actual.value) return 0
-  return Math.min(1, (tiempo.value - t.desde) / (t.hasta - t.desde))
-}
 
 onMounted(() => {
   const v = video.value
@@ -44,10 +34,6 @@ onMounted(() => {
 function alternar() {
   const v = video.value
   if (v.paused) { v.play(); pausado.value = false } else { v.pause(); pausado.value = true }
-}
-function irAToma(i) {
-  video.value.currentTime = tomas[i].desde + 0.05
-  tiempo.value = video.value.currentTime
 }
 </script>
 
@@ -67,44 +53,37 @@ function irAToma(i) {
     <div class="contenedor hero__cuerpo">
       <h1>Plantas, bodegas y estaciones de servicio, construidas desde 2008.</h1>
       <p class="hero__bajada">
-        Obras industriales y comerciales entre Coquimbo y La Araucanía, con oficinas en Santiago y Linares.
+        Obras agroindustriales, de energía y comerciales entre Coquimbo y La Araucanía, con casa matriz en Linares.
       </p>
       <div class="hero__acciones">
-        <a class="boton boton--naranja" href="#contacto">Cotizar una obra</a>
         <a class="enlace" href="#obras">Ver las {{ obras.length }} obras en el mapa</a>
       </div>
     </div>
 
-    <div class="hero__franja">
-      <div class="contenedor franja">
-        <div class="franja__tomas">
-          <p class="franja__rotulo">En pantalla <span class="num">{{ actual + 1 }}/{{ tomas.length }}</span></p>
-          <div class="franja__barras">
-            <button
-              v-for="(t, i) in tomas" :key="t.obra" type="button" class="franja__barra"
-              :aria-label="`Ver ${t.datos.nombre}`" :aria-current="i === actual" @click="irAToma(i)"
-            ><span :style="{ transform: `scaleX(${avance(i)})` }"></span></button>
-          </div>
-        </div>
-        <dl class="franja__ficha" aria-live="polite">
-          <div class="franja__obra"><dt>Obra</dt><dd>{{ obra.nombre }}</dd></div>
-          <div><dt>Mandante</dt><dd>{{ obra.mandante }}</dd></div>
-          <div><dt>Comuna</dt><dd>{{ obra.comuna }}</dd></div>
-          <div><dt>Superficie</dt><dd class="num">{{ obra.construida || 'Sin dato' }}</dd></div>
-          <div><dt>Período</dt><dd class="num">{{ obra.anios || 'Sin dato' }}</dd></div>
-        </dl>
-        <div class="franja__acciones">
-          <button type="button" class="enlace" @click="emit('ver-obra', obra.id)">Ver ficha</button>
-          <button type="button" class="franja__pausa" @click="alternar">{{ pausado ? 'Reproducir' : 'Pausar' }}</button>
-        </div>
-      </div>
+    <!-- la obra que está en pantalla: nombre y comuna, enlace a su ficha. Cambia con cada toma del montaje -->
+    <div class="contenedor hero__pie">
+      <p class="hero__obra" aria-live="polite">
+        <Transition name="obra" mode="out-in">
+          <button :key="obra.id" type="button" class="hero__ficha" @click="emit('ver-obra', obra.id)">
+            <span class="hero__nombre">{{ obra.nombre }}</span>
+            <span class="hero__lugar">{{ obra.comuna }}<template v-if="obra.anios">, {{ obra.anios }}</template></span>
+          </button>
+        </Transition>
+      </p>
+      <button
+        type="button" class="hero__pausa" :aria-label="pausado ? 'Reproducir el video' : 'Pausar el video'"
+        :aria-pressed="pausado" @click="alternar"
+      >
+        <svg v-if="pausado" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor" /></svg>
+        <svg v-else viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5h2v9H5zM9 3.5h2v9H9z" fill="currentColor" /></svg>
+      </button>
     </div>
   </section>
 </template>
 
 <style scoped>
 .hero {
-  position: relative; min-height: min(100svh, 880px); display: grid; grid-template-rows: 1fr auto;
+  position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto auto;
   color: #fff; background: var(--tinta); overflow: hidden; isolation: isolate;
 }
 .hero__media, .hero__poster, .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -114,51 +93,43 @@ function irAToma(i) {
 .hero__media::after {
   content: ''; position: absolute; inset: 0;
   background:
-    linear-gradient(180deg, rgba(20, 21, 23, .55) 0, rgba(20, 21, 23, 0) 160px),
-    linear-gradient(0deg, rgba(20, 21, 23, .7) 0%, rgba(20, 21, 23, .25) 50%, rgba(20, 21, 23, .05) 100%);
+    linear-gradient(180deg, rgba(20, 21, 23, .5) 0, rgba(20, 21, 23, 0) 140px),
+    linear-gradient(0deg, rgba(20, 21, 23, .88) 0%, rgba(20, 21, 23, .55) 22%, rgba(20, 21, 23, .15) 60%, rgba(20, 21, 23, 0) 100%);
 }
-.hero__cuerpo { align-self: end; padding-bottom: var(--e7); }
+.hero__cuerpo { align-self: end; padding-bottom: var(--e8); }
 .hero h1 { max-width: 19ch; }
-.hero__bajada { max-width: 46ch; margin-top: var(--e4); font-size: var(--t-lead); line-height: 1.55; color: rgba(255, 255, 255, .86); }
+.hero__bajada { max-width: 44ch; margin-top: var(--e5); font-size: var(--t-lead); line-height: 1.55; color: rgba(255, 255, 255, .86); }
 .hero__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e4) var(--e6); margin-top: var(--e6); }
 .hero__acciones .enlace { text-decoration-color: rgba(255, 255, 255, .55); }
 
-/* franja inferior: la ficha técnica de la obra que se ve en el montaje */
-.hero__franja { background: rgba(28, 29, 32, .82); border-top: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(8px); }
-.franja {
-  display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; align-items: stretch;
-  font-size: var(--t-dato); line-height: 1.4;
+/* pie del hero: la obra en pantalla a la izquierda, la pausa a la derecha, sobre el video */
+.hero__pie {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e5);
+  padding-bottom: var(--e6);
 }
-.franja > * { padding-block: var(--e4); }
-.franja__tomas { padding-right: var(--e5); border-right: 1px solid rgba(255, 255, 255, .18); }
-.franja__rotulo { color: rgba(255, 255, 255, .62); }
-.franja__rotulo span { color: #fff; margin-left: var(--e1); }
-.franja__barras { display: flex; gap: 4px; margin-top: var(--e1); }
-.franja__barra { position: relative; flex: 1; height: 24px; padding: 11px 0; border: 0; background: none; }
-.franja__barra::before { content: ''; display: block; height: 2px; background: rgba(255, 255, 255, .28); }
-.franja__barra span {
-  position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--naranja); transform-origin: left;
+.hero__obra { min-width: 0; min-height: 44px; display: flex; align-items: center; }
+.hero__ficha {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--e3); min-height: 44px; padding: 0;
+  border: 0; background: none; color: #fff; text-align: left; font-size: var(--t-dato);
 }
-.franja__ficha { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); }
-.franja__ficha > div { padding: 0 var(--e5); border-right: 1px solid rgba(255, 255, 255, .18); min-width: 0; }
-.franja__ficha dt { color: rgba(255, 255, 255, .62); }
-.franja__ficha dd { margin-top: 2px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.franja__acciones { display: flex; flex-direction: column; justify-content: center; gap: var(--e2); padding-left: var(--e5); }
-.franja__acciones button { border: 0; background: none; padding: 0; color: #fff; font-size: var(--t-dato); text-align: left; }
-.franja__acciones .enlace { text-decoration-color: rgba(255, 255, 255, .55); }
-.franja__pausa { color: rgba(255, 255, 255, .7) !important; }
-.franja__pausa:hover { color: #fff !important; }
+.hero__nombre { font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.hero__ficha:hover .hero__nombre { text-decoration-color: currentColor; }
+.hero__lugar { color: rgba(255, 255, 255, .78); font-variant-numeric: tabular-nums; }
+.hero__pausa {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .45); border-radius: 50%; background: rgba(20, 21, 23, .4); color: #fff;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.hero__pausa svg { width: 14px; height: 14px; }
+.hero__pausa:hover { background: #fff; border-color: #fff; color: var(--tinta); }
 
-@media (max-width: 1100px) {
-  .franja__ficha { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); }
-  .franja__ficha > div:nth-child(n + 4) { display: none; }
-}
+.obra-enter-active, .obra-leave-active { transition: opacity .35s ease, transform .35s ease; }
+.obra-enter-from { opacity: 0; transform: translateY(6px); }
+.obra-leave-to { opacity: 0; transform: translateY(-6px); }
+
 @media (max-width: 760px) {
-  .franja { grid-template-columns: 1fr auto; }
-  .franja__tomas { grid-column: 1 / -1; border-right: 0; padding-right: 0; padding-bottom: 0; }
-  .franja__ficha { grid-template-columns: 1fr; }
-  .franja__ficha > div { padding: 0; border: 0; }
-  .franja__ficha > div:not(.franja__obra) { display: none; }
-  .franja__acciones { padding-left: var(--e4); }
+  .hero__pie { padding-bottom: var(--e4); }
+  .hero__cuerpo { padding-bottom: var(--e6); }
+  .hero__lugar { display: none; }
 }
 </style>
