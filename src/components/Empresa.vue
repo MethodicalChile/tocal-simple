@@ -2,24 +2,8 @@
 import { empresa, foto } from '../config.js'
 import { obras, regionesConObras } from '../data/obras.js'
 
-const anios = new Date().getFullYear() - empresa.fundacion
 const copec = obras.filter((o) => /copec/i.test(o.mandante)).length
 const img = foto('/images/projects/planta-tucapel-retiro/image-02.webp')
-
-const fichaEmpresa = [
-  ['Razón social', empresa.razonSocial],
-  ['Fundación', `${empresa.fundacion} (${anios} años)`],
-  ['Superficie construida', `Más de ${empresa.superficie}`],
-  ['Obras', `${obras.length} en ${regionesConObras.length} regiones, de Coquimbo a La Araucanía`],
-  ...empresa.oficinas.map((o) => [o.titulo, o.direccion]),
-  ['Correo', empresa.correo],
-]
-
-const metodo = [
-  ['Informe semanal', 'Cada semana el mandante recibe avance físico, curva S del programa, estados de pago, consultas abiertas y fotografías.'],
-  ['Prevención de riesgos', 'Experto en prevención en cada faena, lista de chequeo según DS 44 y DS 76, control de dotación, incidentes y días perdidos.'],
-  ['Plazo', 'Programa con ruta crítica aprobado por el mandante; cada reprogramación queda documentada.'],
-]
 </script>
 
 <template>
@@ -27,30 +11,33 @@ const metodo = [
     <div class="contenedor">
       <div class="cabeza">
         <h2>La empresa</h2>
-        <p>
-          {{ anios }} años y {{ obras.length }} obras. Copec nos ha encargado {{ copec }} estaciones de servicio; Tucapel,
-          Copefrut y Exportadora Rancagua, varias etapas de sus plantas.
-        </p>
       </div>
 
       <div class="grilla emp__cuerpo">
-        <figure class="emp__foto">
-          <img :src="img.src" :srcset="img.srcset" sizes="(max-width: 900px) 100vw, 520px" loading="lazy"
-            alt="Galpón de acopio de arroz a granel de la planta Tucapel en Retiro, terminado" />
-        </figure>
+        <div class="emp__texto">
+          <p class="emp__frase">
+            Desde <strong>{{ empresa.fundacion }}</strong> construimos para empresas que no pueden detener su operación:
+            <strong>más de {{ empresa.superficie.replace(' ', '\u00a0') }}</strong> en <strong>{{ obras.length }} obras</strong>,
+            en {{ regionesConObras.length }} regiones de Coquimbo a La Araucanía.
+          </p>
+          <p class="emp__bajada">
+            Copec nos ha encargado {{ copec }} estaciones de servicio; Tucapel, Copefrut y Exportadora Rancagua,
+            varias etapas de sus plantas.
+          </p>
 
-        <div class="emp__datos">
-          <h3>Ficha de la empresa</h3>
-          <dl class="ficha">
-            <template v-for="[k, v] in fichaEmpresa" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></template>
-          </dl>
+          <div class="emp__datos">
+            <dl v-for="o in empresa.oficinas" :key="o.ciudad">
+              <dt>{{ o.titulo }}</dt><dd>{{ o.direccion }}</dd>
+            </dl>
+            <dl>
+              <dt>Correo</dt><dd><a class="enlace" :href="`mailto:${empresa.correo}`">{{ empresa.correo }}</a></dd>
+            </dl>
+          </div>
         </div>
 
-        <div class="emp__metodo">
-          <h3>Cómo llevamos una obra</h3>
-          <dl class="ficha ficha--metodo">
-            <template v-for="[k, v] in metodo" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></template>
-          </dl>
+        <div class="emp__foto">
+          <img :src="img.src" :srcset="img.srcset" sizes="(max-width: 900px) 100vw, 640px" loading="lazy"
+            alt="Galpón de acopio de arroz a granel de la planta Tucapel en Retiro, terminado" />
         </div>
       </div>
     </div>
@@ -59,22 +46,34 @@ const metodo = [
 
 <style scoped>
 .emp { background: var(--papel); padding-bottom: var(--e9); }
-.emp__cuerpo { padding-top: var(--e6); row-gap: var(--e7); }
-.emp__foto { grid-column: 1 / span 5; grid-row: span 2; }
-.emp__foto img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 78%; }
-.emp__datos, .emp__metodo { grid-column: 7 / span 6; }
-.emp h3 { font-size: var(--t-h3); padding-bottom: var(--e3); border-bottom: 1px solid var(--linea-fuerte); }
-.emp .ficha { grid-template-columns: 11rem 1fr; }
-.ficha--metodo > dd { font-weight: 400; color: var(--gris); }
-.ficha--metodo > dt { color: var(--tinta); font-weight: 600; }
+.emp__cuerpo { row-gap: var(--e7); align-items: stretch; }
+.emp__texto { grid-column: 1 / span 6; display: flex; flex-direction: column; }
+.emp__frase {
+  font-family: var(--f-titulo); font-size: clamp(1.625rem, 1.1rem + 1.5vw, 2.5rem); line-height: 1.18;
+  letter-spacing: -0.025em; color: var(--gris); text-wrap: balance;
+}
+.emp__frase strong { font-weight: 400; color: var(--tinta); }
+.emp__bajada { margin-top: var(--e5); max-width: 44ch; font-size: var(--t-lead); line-height: 1.55; color: var(--gris); }
+
+/* oficinas y correo al pie del texto, alineados con el borde inferior de la foto */
+.emp__datos {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e5) var(--e6);
+  margin-top: auto; padding-top: var(--e8); font-size: var(--t-dato); line-height: 1.5;
+}
+.emp__datos dl { padding-top: var(--e3); border-top: 1px solid var(--linea-fuerte); }
+.emp__datos dt { color: var(--gris); }
+.emp__datos dd { margin-top: 2px; font-weight: 500; }
+.emp__datos .enlace { display: inline-flex; align-items: center; min-height: 44px; margin-top: -10px; }
+
+.emp__foto { grid-column: 7 / span 6; overflow: hidden; background: var(--claro); }
+.emp__foto img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; object-position: 50% 70%; }
 
 @media (max-width: 900px) {
-  .emp__foto, .emp__datos, .emp__metodo { grid-column: 1 / -1; grid-row: auto; }
-  .emp__foto img { aspect-ratio: 3 / 2; }
+  .emp__texto, .emp__foto { grid-column: 1 / -1; }
+  .emp__foto img { min-height: 0; aspect-ratio: 3 / 2; }
+  .emp__datos { padding-top: var(--e7); }
 }
 @media (max-width: 520px) {
-  .emp .ficha { grid-template-columns: 1fr; }
-  .emp .ficha > dt { border-bottom: 0; padding-bottom: 0; }
-  .emp .ficha > dd { padding-top: 2px; }
+  .emp__datos { grid-template-columns: 1fr; }
 }
 </style>
