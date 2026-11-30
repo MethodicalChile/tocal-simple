@@ -2,7 +2,6 @@
 import { empresa, foto } from '../config.js'
 import { obras, regionesConObras } from '../data/obras.js'
 
-const copec = obras.filter((o) => /copec/i.test(o.mandante)).length
 const img = foto('/images/projects/planta-tucapel-retiro/image-02.webp')
 </script>
 
@@ -19,10 +18,6 @@ const img = foto('/images/projects/planta-tucapel-retiro/image-02.webp')
             Desde <strong>{{ empresa.fundacion }}</strong> construimos para empresas que no pueden detener su operación:
             <strong>más de {{ empresa.superficie.replace(' ', '\u00a0') }}</strong> en <strong>{{ obras.length }} obras</strong>,
             en {{ regionesConObras.length }} regiones de Coquimbo a La Araucanía.
-          </p>
-          <p class="emp__bajada">
-            Copec nos ha encargado {{ copec }} estaciones de servicio; Tucapel, Copefrut y Exportadora Rancagua,
-            varias etapas de sus plantas.
           </p>
 
           <div class="emp__datos">
@@ -53,7 +48,6 @@ const img = foto('/images/projects/planta-tucapel-retiro/image-02.webp')
   letter-spacing: -0.025em; color: var(--gris); text-wrap: balance;
 }
 .emp__frase strong { font-weight: 400; color: var(--tinta); }
-.emp__bajada { margin-top: var(--e5); max-width: 44ch; font-size: var(--t-lead); line-height: 1.55; color: var(--gris); }
 
 /* oficinas y correo al pie del texto, alineados con el borde inferior de la foto */
 .emp__datos {

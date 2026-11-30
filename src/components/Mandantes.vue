@@ -15,9 +15,7 @@ const logo = (m) => conBase(`/images/mandantes/${m.logo.replace('.png', '-n.png'
         </li>
       </ul>
     </div>
-    <p id="mand-titulo" class="contenedor mand__nota">
-      {{ empresa.mandantes.length }} de los mandantes con que hemos trabajado desde 2015.
-    </p>
+    <h2 id="mand-titulo" class="sr">Mandantes</h2>
   </section>
 </template>
 
@@ -33,7 +31,6 @@ const logo = (m) => conBase(`/images/mandantes/${m.logo.replace('.png', '-n.png'
 .mand__cinta img { width: 200px; height: auto; opacity: .8; filter: saturate(.85); transition: opacity .2s, filter .2s; }
 .mand__cinta li:hover img { opacity: 1; filter: none; }
 @keyframes avanzar { to { transform: translateX(-50%); } }
-.mand__nota { padding-block: var(--e3); font-size: var(--t-chico); color: var(--gris); }
 
 /* sin animación: grilla quieta */
 @media (prefers-reduced-motion: reduce) {
